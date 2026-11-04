@@ -1,0 +1,2 @@
+# AMO
+Area Model Ontology
