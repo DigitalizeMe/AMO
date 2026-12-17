@@ -1,0 +1,280 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+#################################################################
+# AMO_abox_valid.ttl – Canonical AMO example
+#
+# Demonstrates all core AMO features:
+#   - Area with three Anchors (Polygon, IFC-ref, LinkedData)
+#   - Optional Area boundary via amo:hasBoundary (project outline polygon)
+#   - Spatial scoping of IFC/ABox/Report artifacts
+#   - Nested cMod hierarchy (GM1 with sub-cMods, GM2 flat)
+#   - Area lifecycle via amo:hasAreaLifecycle
+#     linking the Area to an ocp:Lifecycle with a Planning phase
+#
+# Validates against: AMO_SHACL-Shapes.ttl (incl. PhysicalExclusivity
+#                    shapes; require CONSTRUCT_PHASE_REALIZATION_FLAGS)
+#################################################################
+
+#################################################################
+# 1) AMO cMod as collection
+#################################################################
+
+ex:AMO_cMod_1 a prov:Collection ;
+    dct:title "Area Model cMod for Project Area A"@en ;
+
+    # Members of the AMO cMod:
+    # - one Area
+    # - the AMO IFC file
+    # - two building cMods (level 1)
+    prov:hadMember ex:Area_Project_A ,
+                   ex:AMO_IFC_v1 ,
+                   ex:GM1_cMod_Main ,
+                   ex:GM2_cMod_Main .
+
+#################################################################
+# 2) Area + Anchors
+#################################################################
+
+ex:Area_Project_A a amo:Area ;
+    dct:title "Project Area A"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasAnchor ex:Anchor_Site_A ,
+                 ex:Anchor_Building1_A ,
+                 ex:Anchor_Building2_A ;
+    amo:hasBoundary ex:Geom_Area_Project_A ;
+    amo:hasAreaLifecycle ex:Area_Project_A_LC .
+
+# Area boundary: hull polygon of the project area (optional amo:hasBoundary).
+# Schematic example geometry in EPSG:25832, drawn at the origin. It is not a surveyed outline.
+ex:Geom_Area_Project_A a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 100 0, 100 100, 0 100, 0 0))"^^geo:wktLiteral .
+
+# Area lifecycle via amo:hasAreaLifecycle
+# Links the project area to an ocp:Lifecycle, enabling lifecycle
+# management at area level. The lifecycle contains at least one
+# phase (Planning) to satisfy OCP SHACL constraints.
+ex:Area_Project_A_LC a ocp:Lifecycle , ocp:Process ;
+    ocp:lifecycleOf ex:Area_Project_A ;
+    ocp:hasProcessID "Area-Project-A-LC" ;
+    ocp:containsPhase ex:Area_Project_A_PhA ;
+    ocp:hasActualBeginning ex:Area_Project_A_PlanStart ;
+    dct:title "Project Area A Lifecycle"@en ;
+    dct:description "Lifecycle process for Project Area A, tracking the overall area from inception through usage."@en .
+
+# Minimal planning phase for the area lifecycle
+ex:Area_Project_A_PhA a ocp:Phase ;
+    ocp:belongsToProcess ex:Area_Project_A_LC ;
+    ocp:hasActualBeginning ex:Area_Project_A_PlanStart ;
+    ocp:hasEstimatedEnd ex:Area_Project_A_PlanEnd ;
+    dct:title "Project Area A - Planning"@en .
+
+ex:Area_Project_A_PlanStart a <http://www.w3.org/2006/time#Instant> ;
+    ocp:startsPhase ex:Area_Project_A_PhA ;
+    ocp:hasActualTime "2025-01-01T09:00:00Z"^^xsd:dateTime .
+
+ex:Area_Project_A_PlanEnd a <http://www.w3.org/2006/time#Instant> ;
+    ocp:hasEstimatedTime "2025-06-30T17:00:00Z"^^xsd:dateTime .
+
+# Site-wide anchor with geometry via geo:Geometry
+ex:Anchor_Site_A a amo:Anchor ;
+    dct:title "Site boundary A"@en ;
+    amo:isAnchorOf ex:Area_Project_A ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasGeometry ex:Geom_Anchor_Site_A .
+
+ex:Geom_Anchor_Site_A a geo:Geometry ;
+    # Schematic example geometry in EPSG:25832, drawn at the origin. It is not a surveyed outline.
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 100 0, 100 100, 0 100, 0 0))"^^geo:wktLiteral .
+
+# Building 1 anchor with geometry + IFC element reference
+ex:Anchor_Building1_A a amo:Anchor ;
+    dct:title "Building 1 placeholder"@en ;
+    amo:isAnchorOf ex:Area_Project_A ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Anchor_Building1_A ;
+    amo:refersToIfcElement "3W9f2$k1HBjQy1UjT1cZxk" .
+
+ex:Geom_Anchor_Building1_A a geo:Geometry ;
+    # Schematic example geometry in EPSG:25832, drawn near the origin. It is not a surveyed outline.
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((10 10, 30 10, 30 30, 10 30, 10 10))"^^geo:wktLiteral .
+
+# Building 2 anchor with linked IFC file as LinkedData. The anchor carries its own update chain
+# that introduces the IFC file.
+ex:Anchor_Building2_A a amo:Anchor ;
+    dct:title "Building 2 placeholder"@en ;
+    amo:isAnchorOf ex:Area_Project_A ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    ould:hasLinkedData ex:LD_GM2_IFC_v1 ;
+    ould:hasUpdateChain ex:LD_GM2_IFC_v1_UC .
+
+ex:LD_GM2_IFC_v1 a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-14T16:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:LD_GM2_IFC_v1_U1 ;
+    dct:title "Building 2 IFC v1 (linked data)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "IFC/GM2_v1.ifc" .
+
+#################################################################
+# 3) AMO IFC file (covers all anchors)
+#################################################################
+
+ex:AMO_IFC_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Area Model IFC v1"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "AMO_IFC_v1.ifc" ;
+    ould:hasOfflineData "IFC/AMO_IFC_v1.ifc" ;
+    prov:generatedAtTime "2025-01-15T09:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:AMO_IFC_v1_U1 ;
+    ould:hasUpdateChain ex:AMO_IFC_v1_UC ;
+    # AMO IFC covers all three anchors
+    amo:hasSpatialScope ex:Anchor_Site_A ,
+                       ex:Anchor_Building1_A ,
+                       ex:Anchor_Building2_A .
+
+#################################################################
+# 4) GM1 – Building 1 cMod (Level 1) with nested cMods
+#################################################################
+
+ex:GM1_cMod_Main a prov:Collection ;
+    dct:title "Building 1 – main cMod"@en ;
+
+    # Building 1 is spatially linked to Anchor_Building1_A
+    amo:hasSpatialScope ex:Anchor_Building1_A ;
+
+    # GM1_Main contains two subordinate cMods (level 2)
+    prov:hadMember ex:GM1_cMod_Struct ,
+                   ex:GM1_cMod_MEP .
+
+ex:GM1_cMod_Struct a prov:Collection ;
+    dct:title "Building 1 – structural cMod"@en ;
+    prov:hadMember ex:GM1_IFC_Struct_v1 ,
+                   ex:GM1_ABox_Struct_v1 .
+
+ex:GM1_IFC_Struct_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Building 1 IFC structure v1"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "GM1_Struct_v1.ifc" ;
+    prov:generatedAtTime "2025-02-01T10:30:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_A .
+
+ex:GM1_ABox_Struct_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Building 1 ABox structure v1"@en ;
+    dct:format "text/turtle" ;
+    dct:identifier "GM1_ABox_Struct_v1.ttl" ;
+    prov:generatedAtTime "2025-02-01T10:35:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_A .
+
+ex:GM1_cMod_MEP a prov:Collection ;
+    dct:title "Building 1 – MEP cMod"@en ;
+    prov:hadMember ex:GM1_IFC_MEP_v1 .
+
+ex:GM1_IFC_MEP_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Building 1 IFC MEP v1"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "GM1_MEP_v1.ifc" ;
+    prov:generatedAtTime "2025-02-10T08:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_A .
+
+#################################################################
+# 5) GM2 – Building 2 cMod (Level 1)
+#################################################################
+
+ex:GM2_cMod_Main a prov:Collection ;
+    dct:title "Building 2 – main cMod"@en ;
+    amo:hasSpatialScope ex:Anchor_Building2_A ;
+    prov:hadMember ex:GM2_IFC_v1 .
+
+ex:GM2_IFC_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Building 2 IFC full model v1"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "GM2_v1.ifc" ;
+    ould:hasOfflineData "IFC/GM2_v1.ifc" ;
+    prov:generatedAtTime "2025-02-05T09:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:GM2_IFC_v1_U1 ;
+    ould:hasUpdateChain ex:GM2_IFC_v1_UC ;
+    amo:hasSpatialScope ex:Anchor_Building2_A .
+
+#################################################################
+# 6) Geotechnical report – directly bound to site anchor
+#################################################################
+
+ex:File_GeotechnicalReport_A_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Geotechnical report Project Area A, version 1"@en ;
+    dct:format "application/pdf" ;
+    dct:identifier "GeoReport_A_v1.pdf" ;
+    prov:generatedAtTime "2025-01-20T14:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Site_A .
+
+#################################################################
+# OULD introduction of the file: the anchor is refined by its LinkedData.
+# The anchor carries the update chain; its update introduces the
+# LinkedData via an UpdateActivity (ould:LinkedDataShape).
+#################################################################
+
+ex:LD_GM2_IFC_v1_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:LD_GM2_IFC_v1_U1 ;
+    dct:title "Building 2 IFC v1 update chain"@en .
+
+ex:LD_GM2_IFC_v1_U1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:Anchor_Building2_A ;
+    ould:isUpdateChainElementOf ex:LD_GM2_IFC_v1_UC ;
+    time:inXSDDateTime "2025-01-14T17:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime  "2025-01-14T17:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:LD_GM2_IFC_v1_UA1 ;
+    dct:title "Building 2 IFC v1 introduced"@en .
+
+ex:LD_GM2_IFC_v1_UA1 a ould:UpdateActivity ;
+    prov:generated ex:LD_GM2_IFC_v1_U1 ;
+    ould:hasAffectedLinkedData ex:LD_GM2_IFC_v1 ;
+    ould:hasNewOfflineData "IFC/GM2_v1.ifc" ;
+    dct:title "Building 2 IFC v1 registration"@en .
+
+# Introducing updates for the two files that are LinkedData via ould:hasOfflineData.
+# File time stays prov:generatedAtTime. The update time (time:inXSDDateTime and
+# ocp:hasActualTime) is later: three days for AMO_IFC_v1, four days for GM2_IFC_v1.
+# ex:AMO_IFC_v1 file 2025-01-15T09:00:00Z, update 2025-01-18T09:00:00Z.
+# ex:GM2_IFC_v1 file 2025-02-05T09:00:00Z, update 2025-02-09T09:00:00Z.
+
+ex:AMO_IFC_v1_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:AMO_IFC_v1_U1 ;
+    dct:title "Area Model IFC v1 update chain"@en .
+
+ex:AMO_IFC_v1_U1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity ex:AMO_IFC_v1 ;
+    ould:isUpdateChainElementOf ex:AMO_IFC_v1_UC ;
+    time:inXSDDateTime "2025-01-18T09:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-18T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:AMO_IFC_v1_UA1 ;
+    dct:title "Area Model IFC v1 introduced"@en .
+
+ex:AMO_IFC_v1_UA1 a ould:UpdateActivity ;
+    prov:generated ex:AMO_IFC_v1_U1 ;
+    ould:hasAffectedLinkedData ex:AMO_IFC_v1 ;
+    ould:hasNewOfflineData "IFC/AMO_IFC_v1.ifc" ;
+    dct:title "Area Model IFC v1 registration"@en .
+
+ex:GM2_IFC_v1_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:GM2_IFC_v1_U1 ;
+    dct:title "Building 2 IFC full model v1 update chain"@en .
+
+ex:GM2_IFC_v1_U1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity ex:GM2_IFC_v1 ;
+    ould:isUpdateChainElementOf ex:GM2_IFC_v1_UC ;
+    time:inXSDDateTime "2025-02-09T09:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-09T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:GM2_IFC_v1_UA1 ;
+    dct:title "Building 2 IFC full model v1 introduced"@en .
+
+ex:GM2_IFC_v1_UA1 a ould:UpdateActivity ;
+    prov:generated ex:GM2_IFC_v1_U1 ;
+    ould:hasAffectedLinkedData ex:GM2_IFC_v1 ;
+    ould:hasNewOfflineData "IFC/GM2_v1.ifc" ;
+    dct:title "Building 2 IFC full model v1 registration"@en .

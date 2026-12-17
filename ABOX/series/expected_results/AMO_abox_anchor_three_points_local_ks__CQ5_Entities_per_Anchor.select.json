@@ -1,0 +1,60 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_BasePoint",
+      "anchorTitle": "Building F base point",
+      "entity": "http://example.org/am-demo#GM_F_cMod_Main",
+      "entityTitle": "Building F – main cMod (3-point anchored)",
+      "format": "",
+      "entityType": "cMod"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_BasePoint",
+      "anchorTitle": "Building F base point",
+      "entity": "http://example.org/am-demo#IFC_Building_F_v1",
+      "entityTitle": "IFC for Building F v1 (local coordinate system)",
+      "format": "application/x-ifc",
+      "entityType": "file"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_DirectionPoint",
+      "anchorTitle": "Building F direction point",
+      "entity": "http://example.org/am-demo#GM_F_cMod_Main",
+      "entityTitle": "Building F – main cMod (3-point anchored)",
+      "format": "",
+      "entityType": "cMod"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_DirectionPoint",
+      "anchorTitle": "Building F direction point",
+      "entity": "http://example.org/am-demo#IFC_Building_F_v1",
+      "entityTitle": "IFC for Building F v1 (local coordinate system)",
+      "format": "application/x-ifc",
+      "entityType": "file"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_HeightRefPoint",
+      "anchorTitle": "Building F height reference point",
+      "entity": "http://example.org/am-demo#GM_F_cMod_Main",
+      "entityTitle": "Building F – main cMod (3-point anchored)",
+      "format": "",
+      "entityType": "cMod"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_HeightRefPoint",
+      "anchorTitle": "Building F height reference point",
+      "entity": "http://example.org/am-demo#IFC_Building_F_v1",
+      "entityTitle": "IFC for Building F v1 (local coordinate system)",
+      "format": "application/x-ifc",
+      "entityType": "file"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Line_Track",
+      "anchorTitle": "Track anchor line",
+      "entity": "http://example.org/am-demo#Entity_Line_Track",
+      "entityTitle": "Track on its own anchor line",
+      "format": "",
+      "entityType": "other"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Line_Wire",
+      "anchorTitle": "Catenary anchor line",
+      "entity": "http://example.org/am-demo#Entity_Line_Wire",
+      "entityTitle": "Catenary on its own anchor line",
+      "format": "",
+      "entityType": "other"
+    }
+  ]
+}

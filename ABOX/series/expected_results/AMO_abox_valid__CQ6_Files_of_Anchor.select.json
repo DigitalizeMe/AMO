@@ -1,0 +1,20 @@
+{
+  "vars": [
+    "file",
+    "path"
+  ],
+  "rows": [
+    {
+      "file": "http://example.org/am-demo#AMO_IFC_v1",
+      "path": "IFC/AMO_IFC_v1.ifc"
+    },
+    {
+      "file": "http://example.org/am-demo#GM2_IFC_v1",
+      "path": "IFC/GM2_v1.ifc"
+    },
+    {
+      "file": "http://example.org/am-demo#LD_GM2_IFC_v1",
+      "path": "IFC/GM2_v1.ifc"
+    }
+  ]
+}

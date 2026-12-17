@@ -1,0 +1,110 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+#################################################################
+# Positive test: Point anchor for sensor data
+#
+# Demonstrates an amo:Anchor with a POINT geometry used to spatially
+# scope non-IFC sensor data files (e.g. CSV/JSON time series).
+#################################################################
+
+#################################################################
+# 1) Area and point-based sensor anchor
+#################################################################
+
+ex:Area_Project_I a amo:Area ;
+    dct:title "Project Area I"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasAnchor ex:Anchor_Sensor_I .
+
+ex:Anchor_Sensor_I a amo:Anchor ;
+    dct:title "Sensor I anchor"@en ;
+    amo:isAnchorOf ex:Area_Project_I ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Sensor_I .
+
+ex:Geom_Sensor_I a geo:Geometry ;
+    # Point location of the sensor in global coordinates
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(400000 5410000)"^^geo:wktLiteral .
+
+#################################################################
+# 2) Sensor data files scoped to the point anchor
+#################################################################
+
+ex:Sensor_I_Temperature_v1 a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:Sensor_I_Temperature_v1_UC ;
+    prov:generatedAtTime "2025-03-01T08:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Sensor_I_Temperature_v1_U1 ;
+    dct:title "Sensor I temperature readings v1"@en ;
+    dct:description "First export of temperature time series for sensor I."@en ;
+    ould:hasOfflineData "sensors/sensor_I_temperature_v1.csv" ;
+    amo:hasSpatialScope ex:Anchor_Sensor_I .
+
+ex:Sensor_I_Temperature_v2 a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:Sensor_I_Temperature_v2_UC ;
+    prov:generatedAtTime "2025-03-04T08:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Sensor_I_Temperature_v2_U1 ;
+    dct:title "Sensor I temperature readings v2"@en ;
+    dct:description "Updated export of temperature time series for sensor I."@en ;
+    prov:wasRevisionOf ex:Sensor_I_Temperature_v1 ;
+    ould:hasOfflineData "sensors/sensor_I_temperature_v2.csv" ;
+    amo:hasSpatialScope ex:Anchor_Sensor_I .
+
+#################################################################
+# 3) Document summarising sensor data at the same location
+#################################################################
+
+ex:Doc_Sensor_I_Report_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Sensor I monitoring report v1"@en ;
+    dct:format "application/pdf" ;
+    dct:identifier "Sensor_I_Report_v1.pdf" ;
+    prov:generatedAtTime "2025-03-05T16:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Sensor_I .
+
+#################################################################
+# OULD introduction of files (gold-standard patch P06): each LinkedData
+# receives an introductory update with UpdateActivity (ould:LinkedDataShape)
+#################################################################
+
+ex:Sensor_I_Temperature_v1_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:Sensor_I_Temperature_v1_U1 ;
+    dct:title "Sensor I temperature readings v1 update chain"@en .
+
+ex:Sensor_I_Temperature_v1_U1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:Sensor_I_Temperature_v1 ;
+    ould:isUpdateChainElementOf ex:Sensor_I_Temperature_v1_UC ;
+    time:inXSDDateTime "2025-03-01T09:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime  "2025-03-01T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Sensor_I_Temperature_v1_UA1 ;
+    dct:title "Sensor I temperature readings v1 introduced"@en .
+
+ex:Sensor_I_Temperature_v1_UA1 a ould:UpdateActivity ;
+    prov:generated ex:Sensor_I_Temperature_v1_U1 ;
+    ould:hasAffectedLinkedData ex:Sensor_I_Temperature_v1 ;
+    ould:hasNewOfflineData "sensors/sensor_I_temperature_v1.csv" ;
+    dct:title "Sensor I temperature readings v1 registration"@en .
+
+ex:Sensor_I_Temperature_v2_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:Sensor_I_Temperature_v2_U1 ;
+    dct:title "Sensor I temperature readings v2 update chain"@en .
+
+ex:Sensor_I_Temperature_v2_U1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:Sensor_I_Temperature_v2 ;
+    ould:isUpdateChainElementOf ex:Sensor_I_Temperature_v2_UC ;
+    time:inXSDDateTime "2025-03-04T09:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime  "2025-03-04T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Sensor_I_Temperature_v2_UA1 ;
+    dct:title "Sensor I temperature readings v2 introduced"@en .
+
+ex:Sensor_I_Temperature_v2_UA1 a ould:UpdateActivity ;
+    prov:generated ex:Sensor_I_Temperature_v2_U1 ;
+    ould:hasAffectedLinkedData ex:Sensor_I_Temperature_v2 ;
+    ould:hasNewOfflineData "sensors/sensor_I_temperature_v2.csv" ;
+    dct:title "Sensor I temperature readings v2 registration"@en .

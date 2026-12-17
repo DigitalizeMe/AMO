@@ -1,0 +1,104 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo:  <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix ocp:  <https://w3id.org/cmod/ocp#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Positive test: deconstruction end only via endsPhase.
+#
+# Both Phase C intervals assert ocp:hasActualBeginning, so the direct
+# path is visible. Entity 1 has no ocp:hasActualEnd on Phase M. The
+# actual end is only ocp:endsPhase plus ocp:hasActualTime at 2021-01-01,
+# before entity 2 starts at 2022-06-01. The sentinel 9999-12-31 must not
+# be used. The graph must stay conformant.
+#################################################################
+
+ex:Area_Excl_End a amo:Area ;
+    dct:title "Exclusivity endsPhase area"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasAnchor ex:Anchor_Excl_End .
+
+ex:Anchor_Excl_End a amo:Anchor ;
+    dct:title "Exclusivity endsPhase anchor"@en ;
+    amo:isAnchorOf ex:Area_Excl_End ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Excl_End .
+
+ex:Geom_Excl_End a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(500010 5400000)"^^geo:wktLiteral .
+
+ex:Entity_Excl_End_1 a ould:UpdatableEntity ;
+    dct:title "Entity closed by endsPhase"@en ;
+    amo:hasSpatialScope ex:Anchor_Excl_End .
+
+ex:Entity_Excl_End_2 a ould:UpdatableEntity ;
+    dct:title "Entity built after deconstruction"@en ;
+    amo:hasSpatialScope ex:Anchor_Excl_End .
+
+ex:LC_Excl_End_1 a ocp:Lifecycle , ocp:Process ;
+    dct:title "Lifecycle closed by endsPhase"@en ;
+    ocp:lifecycleOf ex:Entity_Excl_End_1 ;
+    ocp:hasProcessID "AMO-Excl-End-1" ;
+    ocp:containsPhase ex:PhC_Excl_End_1 , ex:PhM_Excl_End_1 ;
+    ocp:hasActualBeginning ex:CS_Excl_End_1 ;
+    ocp:hasEstimatedEnd ex:EstEnd_Excl_End_1 .
+
+ex:PhC_Excl_End_1 a occp:PhaseC_Construction ;
+    dct:title "Construction closed by endsPhase"@en ;
+    ocp:belongsToProcess ex:LC_Excl_End_1 ;
+    ocp:hasActualBeginning ex:CS_Excl_End_1 ;
+    ocp:hasEstimatedEnd ex:CC_Excl_End_1 .
+
+ex:CS_Excl_End_1 a occp:ConstructionStart ;
+    ocp:startsPhase ex:PhC_Excl_End_1 ;
+    ocp:belongsToPhase ex:PhC_Excl_End_1 ;
+    ocp:hasActualTime "2020-01-01T08:00:00Z"^^xsd:dateTime .
+
+ex:CC_Excl_End_1 a occp:ConstructionCompletion ;
+    ocp:belongsToPhase ex:PhC_Excl_End_1 ;
+    ocp:hasEstimatedTime "2020-06-01T17:00:00Z"^^xsd:dateTime .
+
+ex:PhM_Excl_End_1 a occp:PhaseM_Deconstruction ;
+    dct:title "Deconstruction closed by endsPhase"@en ;
+    ocp:belongsToProcess ex:LC_Excl_End_1 .
+
+ex:DS_Excl_End_1 a occp:DeconstructionStart ;
+    ocp:startsPhase ex:PhM_Excl_End_1 ;
+    ocp:belongsToPhase ex:PhM_Excl_End_1 ;
+    ocp:hasActualTime "2020-07-01T08:00:00Z"^^xsd:dateTime .
+
+ex:DC_Excl_End_1 a occp:DeconstructionCompletion ;
+    ocp:endsPhase ex:PhM_Excl_End_1 ;
+    ocp:belongsToPhase ex:PhM_Excl_End_1 ;
+    ocp:hasActualTime "2021-01-01T17:00:00Z"^^xsd:dateTime .
+
+ex:EstEnd_Excl_End_1 a time:Instant ;
+    ocp:hasEstimatedTime "2021-01-01T17:00:00Z"^^xsd:dateTime .
+
+ex:LC_Excl_End_2 a ocp:Lifecycle , ocp:Process ;
+    dct:title "Lifecycle after deconstruction"@en ;
+    ocp:lifecycleOf ex:Entity_Excl_End_2 ;
+    ocp:hasProcessID "AMO-Excl-End-2" ;
+    ocp:containsPhase ex:PhC_Excl_End_2 ;
+    ocp:hasActualBeginning ex:CS_Excl_End_2 ;
+    ocp:hasEstimatedEnd ex:CC_Excl_End_2 .
+
+ex:PhC_Excl_End_2 a occp:PhaseC_Construction ;
+    dct:title "Later construction"@en ;
+    ocp:belongsToProcess ex:LC_Excl_End_2 ;
+    ocp:hasActualBeginning ex:CS_Excl_End_2 ;
+    ocp:hasEstimatedEnd ex:CC_Excl_End_2 .
+
+ex:CS_Excl_End_2 a occp:ConstructionStart ;
+    ocp:startsPhase ex:PhC_Excl_End_2 ;
+    ocp:belongsToPhase ex:PhC_Excl_End_2 ;
+    ocp:hasActualTime "2022-06-01T08:00:00Z"^^xsd:dateTime .
+
+ex:CC_Excl_End_2 a occp:ConstructionCompletion ;
+    ocp:belongsToPhase ex:PhC_Excl_End_2 ;
+    ocp:hasEstimatedTime "2023-01-01T17:00:00Z"^^xsd:dateTime .

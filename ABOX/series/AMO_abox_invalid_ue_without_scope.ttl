@@ -1,0 +1,40 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+#################################################################
+# Negative test: Root ould:UpdatableEntity without amo:hasSpatialScope
+#
+# Violates amo:SpatiallyScopedEntityShape:
+# - A file-like object in the AMO context is an ould:UpdatableEntity.
+#   Every root ould:UpdatableEntity (without ould:hasParent) must have
+#   at least one amo:hasSpatialScope link to an amo:Anchor.
+#################################################################
+
+ex:Area_Project_U a amo:Area ;
+    dct:title "Project Area U"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasAnchor ex:Anchor_Site_U .
+
+ex:Anchor_Site_U a amo:Anchor ;
+    dct:title "Site boundary U"@en ;
+    amo:isAnchorOf ex:Area_Project_U ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasGeometry ex:Geom_Anchor_Site_U .
+
+ex:Geom_Anchor_Site_U a geo:Geometry ;
+    # Schematic example geometry in EPSG:25832, drawn at the origin. It is not a surveyed outline.
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 50 0, 50 50, 0 50, 0 0))"^^geo:wktLiteral .
+
+# IFC file that should be spatially scoped but is missing amo:hasSpatialScope
+ex:IFC_Project_U_v1 a ould:UpdatableEntity ;
+    dct:title "IFC for Project Area U v1 (invalid: missing amo:hasSpatialScope)"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "IFC_Project_U_v1.ifc" ;
+    prov:generatedAtTime "2025-03-10T09:00:00Z"^^xsd:dateTime .
+    # Intentionally missing:
+    # - amo:hasSpatialScope ex:Anchor_Site_U

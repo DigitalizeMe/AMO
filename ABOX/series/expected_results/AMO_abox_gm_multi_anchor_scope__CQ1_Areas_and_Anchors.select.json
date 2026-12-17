@@ -1,0 +1,22 @@
+{
+  "vars": [
+    "area",
+    "areaTitle",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "area": "http://example.org/am-demo#Area_Project_G",
+      "areaTitle": "Project Area G",
+      "anchor": "http://example.org/am-demo#Anchor_Building_G",
+      "anchorTitle": "Building G anchor"
+    },
+    {
+      "area": "http://example.org/am-demo#Area_Project_G",
+      "areaTitle": "Project Area G",
+      "anchor": "http://example.org/am-demo#Anchor_Parking_G",
+      "anchorTitle": "Parking G anchor"
+    }
+  ]
+}

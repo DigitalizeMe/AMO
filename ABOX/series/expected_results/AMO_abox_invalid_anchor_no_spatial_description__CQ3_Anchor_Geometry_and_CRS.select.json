@@ -1,0 +1,22 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "area",
+    "geom",
+    "wkt",
+    "crs",
+    "crsCode"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Invalid_C",
+      "anchorTitle": "Invalid anchor C (no geometry/IFC/LinkedData)",
+      "area": "http://example.org/am-demo#Area_Project_C",
+      "geom": "",
+      "wkt": "",
+      "crs": "",
+      "crsCode": "EPSG:25832"
+    }
+  ]
+}

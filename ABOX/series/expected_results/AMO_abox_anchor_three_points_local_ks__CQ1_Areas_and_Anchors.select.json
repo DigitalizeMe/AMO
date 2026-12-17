@@ -1,0 +1,28 @@
+{
+  "vars": [
+    "area",
+    "areaTitle",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "area": "http://example.org/am-demo#Area_Project_F",
+      "areaTitle": "Project Area F",
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_BasePoint",
+      "anchorTitle": "Building F base point"
+    },
+    {
+      "area": "http://example.org/am-demo#Area_Project_F",
+      "areaTitle": "Project Area F",
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_DirectionPoint",
+      "anchorTitle": "Building F direction point"
+    },
+    {
+      "area": "http://example.org/am-demo#Area_Project_F",
+      "areaTitle": "Project Area F",
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_HeightRefPoint",
+      "anchorTitle": "Building F height reference point"
+    }
+  ]
+}

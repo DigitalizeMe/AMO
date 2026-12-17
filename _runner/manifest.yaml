@@ -1,0 +1,48 @@
+# AMO-Paketrunner. Keine CMA-Suiten. Pfade relativ zu --tree (Elternordner von AMO/).
+version: 1
+package_id: AMO
+
+ontologies:
+  AMO:
+    ns: "https://w3id.org/cmod/amo#"
+    tbox: AMO/TBOX/AMO_TBOX.ttl
+    shapes: AMO/SHACL/AMO_SHACL-Shapes.ttl
+    imports: [OCP, OULD]
+  OCP:
+    ns: "https://w3id.org/cmod/ocp#"
+    tbox: OCP/TBOX/OCP_TBOX.ttl
+    shapes: OCP/SHACL/OCP_SHACL-Shapes.ttl
+    imports: []
+  OULD:
+    ns: "https://w3id.org/cmod/ould#"
+    tbox: OULD/TBOX/OULD_TBOX.ttl
+    shapes: OULD/SHACL/OULD_SHACL-Shapes.ttl
+    imports: []
+  OCCP:
+    ns: "https://w3id.org/cmod/occp#"
+    tbox: OCCP/TBOX/OCCP_TBOX.ttl
+    shapes: OCCP/SHACL/OCCP_SHACL-Shapes.ttl
+    imports: [OCP]
+
+external_imports:
+  "http://www.w3.org/2006/time#": _runner/imports/time.ttl
+  "http://www.w3.org/ns/prov-o#": _runner/imports/prov-o.ttl
+  "http://purl.org/dc/terms/": _runner/imports/dcterms.ttl
+  "http://www.opengis.net/ont/geosparql": _runner/imports/geosparql.ttl
+
+validation_suites:
+  - id: AMO
+    folder: AMO/ABOX/series
+    include: ["*.ttl"]
+    pipeline: amo
+    expectations: AMO/ABOX/series/expected_validation.csv
+
+query_suites:
+  - id: AMO_queries
+    per_abox: [AMO/ABOX/series/AMO_abox_*.ttl]
+    graph: {pipeline: none}
+    queries: [AMO/SPARQL/series/*.rq]
+    expected: {type: vars_rows_json, dir: AMO/ABOX/series/expected_results, name: "{abox}__{stem}.select.json"}
+
+pipeline_order_suites:
+  - {id: AMO_order, dir: AMO/SPARQL/construct, stems: [AMO_CONSTRUCT_STEMS]}

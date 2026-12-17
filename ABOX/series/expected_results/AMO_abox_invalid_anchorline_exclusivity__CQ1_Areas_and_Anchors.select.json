@@ -1,0 +1,16 @@
+{
+  "vars": [
+    "area",
+    "areaTitle",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "area": "http://example.org/am-demo#Area_Line_Excl",
+      "areaTitle": "Anchor line exclusivity area",
+      "anchor": "http://example.org/am-demo#Anchor_Line_Excl",
+      "anchorTitle": "Anchor line exclusivity"
+    }
+  ]
+}

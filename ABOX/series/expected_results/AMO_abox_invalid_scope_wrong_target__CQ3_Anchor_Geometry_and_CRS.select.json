@@ -1,0 +1,22 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "area",
+    "geom",
+    "wkt",
+    "crs",
+    "crsCode"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_E_ValidDummy",
+      "anchorTitle": "Valid dummy anchor (isolates AreaShape)",
+      "area": "http://example.org/am-demo#Area_Project_E",
+      "geom": "http://example.org/am-demo#Geom_E_ValidDummy",
+      "wkt": "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(0 0)",
+      "crs": "http://www.opengis.net/def/crs/EPSG/0/25832",
+      "crsCode": ""
+    }
+  ]
+}

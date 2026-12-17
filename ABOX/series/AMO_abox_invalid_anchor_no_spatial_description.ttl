@@ -1,0 +1,29 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+#################################################################
+# Negative test 2: Anchor without any spatial description
+#
+# Violates amo:AnchorShape:
+# - Each amo:Anchor must define at least one spatial description:
+#   (a) amo:hasGeometry, (b) amo:refersToIfcElement or (c) ould:hasLinkedData.
+#################################################################
+
+ex:Area_Project_C a amo:Area ;
+    dct:title "Project Area C"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasAnchor ex:Anchor_Invalid_C .
+
+ex:Anchor_Invalid_C a amo:Anchor ;
+    dct:title "Invalid anchor C (no geometry/IFC/LinkedData)"@en ;
+    amo:isAnchorOf ex:Area_Project_C ;
+    amo:hasCRSCode "EPSG:25832" .
+    # Intentionally missing:
+    # - amo:hasGeometry
+    # - amo:refersToIfcElement
+    # - ould:hasLinkedData

@@ -1,0 +1,100 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo:  <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix ocp:  <https://w3id.org/cmod/ocp#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Negative test: physical exclusivity from startsPhase and endsPhase.
+#
+# Neither Phase C asserts ocp:hasActualBeginning. The actual construction
+# start is only ocp:startsPhase plus ocp:hasActualTime. Entity 1 closes
+# deconstruction only via ocp:endsPhase plus ocp:hasActualTime, with no
+# ocp:hasActualEnd. The end 2030-01-01 is still after entity 2 starts, so
+# the presence intervals overlap. Each Phase C has an estimated completion
+# so an open construction phase is not a second defect. Estimated times do
+# not close the physical-presence interval. amo:AnchorPhysicalExclusivityShape
+# must report a Violation on ex:Anchor_Excl_Start. The AMO package pipeline
+# does not run OCCP 04_phase_c.rq or 06_phase_m.rq.
+#################################################################
+
+ex:Area_Excl_Start a amo:Area ;
+    dct:title "Exclusivity startsPhase area"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasAnchor ex:Anchor_Excl_Start .
+
+ex:Anchor_Excl_Start a amo:Anchor ;
+    dct:title "Exclusivity startsPhase anchor"@en ;
+    amo:isAnchorOf ex:Area_Excl_Start ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Excl_Start .
+
+ex:Geom_Excl_Start a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(500000 5400000)"^^geo:wktLiteral .
+
+ex:Entity_Excl_1 a ould:UpdatableEntity ;
+    dct:title "Entity exclusivity 1"@en ;
+    amo:hasSpatialScope ex:Anchor_Excl_Start .
+
+ex:Entity_Excl_2 a ould:UpdatableEntity ;
+    dct:title "Entity exclusivity 2"@en ;
+    amo:hasSpatialScope ex:Anchor_Excl_Start .
+
+ex:LC_Excl_1 a ocp:Lifecycle , ocp:Process ;
+    dct:title "Lifecycle exclusivity 1"@en ;
+    ocp:lifecycleOf ex:Entity_Excl_1 ;
+    ocp:hasProcessID "AMO-Excl-Start-1" ;
+    ocp:containsPhase ex:PhC_Excl_1 , ex:PhM_Excl_1 ;
+    ocp:hasActualBeginning ex:CS_Excl_1 .
+
+ex:PhC_Excl_1 a occp:PhaseC_Construction ;
+    dct:title "Construction exclusivity 1"@en ;
+    ocp:belongsToProcess ex:LC_Excl_1 ;
+    ocp:hasEstimatedEnd ex:CC_Excl_1 .
+
+ex:CS_Excl_1 a occp:ConstructionStart ;
+    ocp:startsPhase ex:PhC_Excl_1 ;
+    ocp:belongsToPhase ex:PhC_Excl_1 ;
+    ocp:hasActualTime "2024-01-01T08:00:00Z"^^xsd:dateTime .
+
+ex:CC_Excl_1 a occp:ConstructionCompletion ;
+    ocp:belongsToPhase ex:PhC_Excl_1 ;
+    ocp:hasEstimatedTime "2024-05-01T17:00:00Z"^^xsd:dateTime .
+
+ex:PhM_Excl_1 a occp:PhaseM_Deconstruction ;
+    dct:title "Deconstruction exclusivity 1"@en ;
+    ocp:belongsToProcess ex:LC_Excl_1 .
+
+ex:DS_Excl_1 a occp:DeconstructionStart ;
+    ocp:startsPhase ex:PhM_Excl_1 ;
+    ocp:belongsToPhase ex:PhM_Excl_1 ;
+    ocp:hasActualTime "2024-06-01T08:00:00Z"^^xsd:dateTime .
+
+ex:DC_Excl_1 a occp:DeconstructionCompletion ;
+    ocp:endsPhase ex:PhM_Excl_1 ;
+    ocp:belongsToPhase ex:PhM_Excl_1 ;
+    ocp:hasActualTime "2030-01-01T17:00:00Z"^^xsd:dateTime .
+
+ex:LC_Excl_2 a ocp:Lifecycle , ocp:Process ;
+    dct:title "Lifecycle exclusivity 2"@en ;
+    ocp:lifecycleOf ex:Entity_Excl_2 ;
+    ocp:hasProcessID "AMO-Excl-Start-2" ;
+    ocp:containsPhase ex:PhC_Excl_2 ;
+    ocp:hasActualBeginning ex:CS_Excl_2 .
+
+ex:PhC_Excl_2 a occp:PhaseC_Construction ;
+    dct:title "Construction exclusivity 2"@en ;
+    ocp:belongsToProcess ex:LC_Excl_2 ;
+    ocp:hasEstimatedEnd ex:CC_Excl_2 .
+
+ex:CS_Excl_2 a occp:ConstructionStart ;
+    ocp:startsPhase ex:PhC_Excl_2 ;
+    ocp:belongsToPhase ex:PhC_Excl_2 ;
+    ocp:hasActualTime "2024-06-01T08:00:00Z"^^xsd:dateTime .
+
+ex:CC_Excl_2 a occp:ConstructionCompletion ;
+    ocp:belongsToPhase ex:PhC_Excl_2 ;
+    ocp:hasEstimatedTime "2025-01-01T17:00:00Z"^^xsd:dateTime .

@@ -1,0 +1,36 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Sensor_I",
+      "anchorTitle": "Sensor I anchor",
+      "entity": "http://example.org/am-demo#Doc_Sensor_I_Report_v1",
+      "entityTitle": "Sensor I monitoring report v1",
+      "format": "application/pdf",
+      "entityType": "file"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Sensor_I",
+      "anchorTitle": "Sensor I anchor",
+      "entity": "http://example.org/am-demo#Sensor_I_Temperature_v1",
+      "entityTitle": "Sensor I temperature readings v1",
+      "format": "",
+      "entityType": "other"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Sensor_I",
+      "anchorTitle": "Sensor I anchor",
+      "entity": "http://example.org/am-demo#Sensor_I_Temperature_v2",
+      "entityTitle": "Sensor I temperature readings v2",
+      "format": "",
+      "entityType": "other"
+    }
+  ]
+}

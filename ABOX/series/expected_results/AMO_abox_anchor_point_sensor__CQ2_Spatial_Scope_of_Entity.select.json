@@ -1,0 +1,18 @@
+{
+  "vars": [
+    "entity",
+    "entityTitle",
+    "format",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "entity": "http://example.org/am-demo#Doc_Sensor_I_Report_v1",
+      "entityTitle": "Sensor I monitoring report v1",
+      "format": "application/pdf",
+      "anchor": "http://example.org/am-demo#Anchor_Sensor_I",
+      "anchorTitle": "Sensor I anchor"
+    }
+  ]
+}

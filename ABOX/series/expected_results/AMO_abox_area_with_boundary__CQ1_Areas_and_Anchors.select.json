@@ -1,0 +1,16 @@
+{
+  "vars": [
+    "area",
+    "areaTitle",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "area": "http://example.org/am-demo#Area_With_Boundary",
+      "areaTitle": "Project area with boundary outline",
+      "anchor": "http://example.org/am-demo#Anchor_Site_Within_Boundary",
+      "anchorTitle": "Site anchor within bounded area"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "vars": [
+    "area",
+    "areaTitle",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "area": "http://example.org/am-demo#Area_Wkt_Mismatch",
+      "areaTitle": "WKT CRS mismatch area",
+      "anchor": "http://example.org/am-demo#Anchor_Wkt_Mismatch",
+      "anchorTitle": "WKT CRS mismatch anchor"
+    }
+  ]
+}

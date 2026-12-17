@@ -1,0 +1,60 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building_G",
+      "anchorTitle": "Building G anchor",
+      "entity": "http://example.org/am-demo#Doc_FireSafetyPlan_G_v1",
+      "entityTitle": "Building G fire safety plan v1",
+      "format": "application/pdf",
+      "entityType": "file"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building_G",
+      "anchorTitle": "Building G anchor",
+      "entity": "http://example.org/am-demo#GM_G_cMod_Main",
+      "entityTitle": "Building + Parking G – main cMod",
+      "format": "",
+      "entityType": "cMod"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building_G",
+      "anchorTitle": "Building G anchor",
+      "entity": "http://example.org/am-demo#IFC_BuildingPlusParking_G_v1",
+      "entityTitle": "IFC for Building + Parking G v1",
+      "format": "application/x-ifc",
+      "entityType": "file"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Parking_G",
+      "anchorTitle": "Parking G anchor",
+      "entity": "http://example.org/am-demo#Doc_ParkingLayout_G_v1",
+      "entityTitle": "Parking layout G v1",
+      "format": "application/pdf",
+      "entityType": "file"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Parking_G",
+      "anchorTitle": "Parking G anchor",
+      "entity": "http://example.org/am-demo#GM_G_cMod_Main",
+      "entityTitle": "Building + Parking G – main cMod",
+      "format": "",
+      "entityType": "cMod"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Parking_G",
+      "anchorTitle": "Parking G anchor",
+      "entity": "http://example.org/am-demo#IFC_BuildingPlusParking_G_v1",
+      "entityTitle": "IFC for Building + Parking G v1",
+      "format": "application/x-ifc",
+      "entityType": "file"
+    }
+  ]
+}

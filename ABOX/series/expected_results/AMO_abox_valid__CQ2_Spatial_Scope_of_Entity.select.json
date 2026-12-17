@@ -1,0 +1,67 @@
+{
+  "vars": [
+    "entity",
+    "entityTitle",
+    "format",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "entity": "http://example.org/am-demo#AMO_IFC_v1",
+      "entityTitle": "Area Model IFC v1",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_Building1_A",
+      "anchorTitle": "Building 1 placeholder"
+    },
+    {
+      "entity": "http://example.org/am-demo#AMO_IFC_v1",
+      "entityTitle": "Area Model IFC v1",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_Building2_A",
+      "anchorTitle": "Building 2 placeholder"
+    },
+    {
+      "entity": "http://example.org/am-demo#AMO_IFC_v1",
+      "entityTitle": "Area Model IFC v1",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_Site_A",
+      "anchorTitle": "Site boundary A"
+    },
+    {
+      "entity": "http://example.org/am-demo#File_GeotechnicalReport_A_v1",
+      "entityTitle": "Geotechnical report Project Area A, version 1",
+      "format": "application/pdf",
+      "anchor": "http://example.org/am-demo#Anchor_Site_A",
+      "anchorTitle": "Site boundary A"
+    },
+    {
+      "entity": "http://example.org/am-demo#GM1_ABox_Struct_v1",
+      "entityTitle": "Building 1 ABox structure v1",
+      "format": "text/turtle",
+      "anchor": "http://example.org/am-demo#Anchor_Building1_A",
+      "anchorTitle": "Building 1 placeholder"
+    },
+    {
+      "entity": "http://example.org/am-demo#GM1_IFC_MEP_v1",
+      "entityTitle": "Building 1 IFC MEP v1",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_Building1_A",
+      "anchorTitle": "Building 1 placeholder"
+    },
+    {
+      "entity": "http://example.org/am-demo#GM1_IFC_Struct_v1",
+      "entityTitle": "Building 1 IFC structure v1",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_Building1_A",
+      "anchorTitle": "Building 1 placeholder"
+    },
+    {
+      "entity": "http://example.org/am-demo#GM2_IFC_v1",
+      "entityTitle": "Building 2 IFC full model v1",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_Building2_A",
+      "anchorTitle": "Building 2 placeholder"
+    }
+  ]
+}

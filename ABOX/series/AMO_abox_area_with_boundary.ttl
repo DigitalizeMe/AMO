@@ -1,0 +1,36 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# AMO_abox_area_with_boundary.ttl – Area with optional boundary
+#
+# Demonstrates amo:hasBoundary: an Area may optionally define its
+# boundary via a geo:Geometry node (e.g., project outline polygon,
+# site envelope). The boundary geometry must provide geo:asWKT.
+#
+# Validates against: AMO_SHACL-Shapes.ttl
+#################################################################
+
+ex:Area_With_Boundary a amo:Area ;
+    dct:title "Project area with boundary outline"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasAnchor ex:Anchor_Site_Within_Boundary ;
+    amo:hasBoundary ex:Geom_Area_Boundary .
+
+# Boundary geometry: project outline polygon.
+# Schematic example geometry in EPSG:25832, drawn at the origin. It is not a surveyed outline.
+ex:Geom_Area_Boundary a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 200 0, 200 150, 0 150, 0 0))"^^geo:wktLiteral .
+
+ex:Anchor_Site_Within_Boundary a amo:Anchor ;
+    dct:title "Site anchor within bounded area"@en ;
+    amo:isAnchorOf ex:Area_With_Boundary ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Anchor_Site .
+
+ex:Geom_Anchor_Site a geo:Geometry ;
+    # Schematic example geometry in EPSG:25832, drawn near the origin. It is not a surveyed outline.
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((10 10, 50 10, 50 50, 10 50, 10 10))"^^geo:wktLiteral .

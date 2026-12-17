@@ -1,0 +1,14 @@
+# CQ2: What is the spatial scope (Anchor) of a given IFC file or document?
+# Reference: CQs.md
+PREFIX amo: <https://w3id.org/cmod/amo#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?entity ?entityTitle ?format ?anchor ?anchorTitle WHERE {
+  ?entity a prov:Entity ;
+          amo:hasSpatialScope ?anchor .
+  OPTIONAL { ?entity dct:title ?entityTitle }
+  OPTIONAL { ?entity dct:format ?format }
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+}
+ORDER BY ?entity ?anchor

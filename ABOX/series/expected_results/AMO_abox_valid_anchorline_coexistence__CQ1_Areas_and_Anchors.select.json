@@ -1,0 +1,22 @@
+{
+  "vars": [
+    "area",
+    "areaTitle",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "area": "http://example.org/am-demo#Area_Line_Coex",
+      "areaTitle": "Anchor line coexistence area",
+      "anchor": "http://example.org/am-demo#Anchor_Line_Track",
+      "anchorTitle": "Track anchor line"
+    },
+    {
+      "area": "http://example.org/am-demo#Area_Line_Coex",
+      "areaTitle": "Anchor line coexistence area",
+      "anchor": "http://example.org/am-demo#Anchor_Line_Wire",
+      "anchorTitle": "Catenary anchor line"
+    }
+  ]
+}

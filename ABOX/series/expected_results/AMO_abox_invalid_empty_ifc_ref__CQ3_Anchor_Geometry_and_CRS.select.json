@@ -1,0 +1,22 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "area",
+    "geom",
+    "wkt",
+    "crs",
+    "crsCode"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Empty_Ifc",
+      "anchorTitle": "Empty IFC reference anchor",
+      "area": "http://example.org/am-demo#Area_Empty_Ifc",
+      "geom": "",
+      "wkt": "",
+      "crs": "",
+      "crsCode": "EPSG:25832"
+    }
+  ]
+}

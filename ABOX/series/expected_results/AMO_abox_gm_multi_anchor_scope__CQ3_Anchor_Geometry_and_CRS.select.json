@@ -1,0 +1,31 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "area",
+    "geom",
+    "wkt",
+    "crs",
+    "crsCode"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building_G",
+      "anchorTitle": "Building G anchor",
+      "area": "http://example.org/am-demo#Area_Project_G",
+      "geom": "http://example.org/am-demo#Geom_Building_G",
+      "wkt": "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 40 0, 40 40, 0 40, 0 0))",
+      "crs": "",
+      "crsCode": "EPSG:25832"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Parking_G",
+      "anchorTitle": "Parking G anchor",
+      "area": "http://example.org/am-demo#Area_Project_G",
+      "geom": "http://example.org/am-demo#Geom_Parking_G",
+      "wkt": "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((50 0, 90 0, 90 30, 50 30, 50 0))",
+      "crs": "",
+      "crsCode": "EPSG:25832"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+#################################################################
+# Positive test: Three-point anchor set for local coordinate system
+#
+# Demonstrates how three amo:Anchor instances in a global CRS can be
+# used as a "3-point anchor set" for a single GM (Building F).
+# The actual local transformation is NOT stored in RDF; the viewer
+# computes it from the three points, as described in the AMO concept.
+#################################################################
+
+#################################################################
+# 1) Area and three anchors for Building F
+#################################################################
+
+ex:Area_Project_F a amo:Area ;
+    dct:title "Project Area F"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasAnchor ex:Anchor_BuildingF_BasePoint ,
+                 ex:Anchor_BuildingF_DirectionPoint ,
+                 ex:Anchor_BuildingF_HeightRefPoint .
+
+# Base point of the building in global CRS (e.g. lower-left corner)
+ex:Anchor_BuildingF_BasePoint a amo:Anchor ;
+    dct:title "Building F base point"@en ;
+    amo:isAnchorOf ex:Area_Project_F ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_BuildingF_BasePoint .
+
+ex:Geom_BuildingF_BasePoint a geo:Geometry ;
+    # POINT geometry in global coordinates
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(500000 5400000)"^^geo:wktLiteral .
+
+# Direction point defining orientation (e.g. local X-axis direction)
+ex:Anchor_BuildingF_DirectionPoint a amo:Anchor ;
+    dct:title "Building F direction point"@en ;
+    amo:isAnchorOf ex:Area_Project_F ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_BuildingF_DirectionPoint .
+
+ex:Geom_BuildingF_DirectionPoint a geo:Geometry ;
+    # A second point indicating direction from base point
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(500030 5400000)"^^geo:wktLiteral .
+
+# Height reference point (e.g. for elevation / Z-reference)
+ex:Anchor_BuildingF_HeightRefPoint a amo:Anchor ;
+    dct:title "Building F height reference point"@en ;
+    amo:isAnchorOf ex:Area_Project_F ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_BuildingF_HeightRefPoint .
+
+ex:Geom_BuildingF_HeightRefPoint a geo:Geometry ;
+    # Height reference. 125 is a chosen example elevation in metres. It has no survey source. The WKT is POINT Z so the elevation is explicit.
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT Z(500000 5400020 125)"^^geo:wktLiteral .
+
+#################################################################
+# 2) GM entity with multiple anchors as spatial scope (3-point set)
+#################################################################
+
+ex:IFC_Building_F_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "IFC for Building F v1 (local coordinate system)"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "Building_F_v1.ifc" ;
+    prov:generatedAtTime "2025-02-15T09:00:00Z"^^xsd:dateTime ;
+
+    # Spatial scope: all three anchor points are relevant to position
+    # the local building model in the global CRS.
+    amo:hasSpatialScope ex:Anchor_BuildingF_BasePoint ,
+                       ex:Anchor_BuildingF_DirectionPoint ,
+                       ex:Anchor_BuildingF_HeightRefPoint .
+
+ex:GM_F_cMod_Main a prov:Collection ;
+    dct:title "Building F – main cMod (3-point anchored)"@en ;
+
+    # The cMod itself is also treated as spatially scoped by the full
+    # 3-point anchor set, following the same pattern as the IFC file.
+    amo:hasSpatialScope ex:Anchor_BuildingF_BasePoint ,
+                       ex:Anchor_BuildingF_DirectionPoint ,
+                       ex:Anchor_BuildingF_HeightRefPoint ;
+
+    prov:hadMember ex:IFC_Building_F_v1 .

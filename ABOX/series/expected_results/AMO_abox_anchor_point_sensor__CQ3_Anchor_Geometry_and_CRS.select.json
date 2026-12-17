@@ -1,0 +1,22 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "area",
+    "geom",
+    "wkt",
+    "crs",
+    "crsCode"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Sensor_I",
+      "anchorTitle": "Sensor I anchor",
+      "area": "http://example.org/am-demo#Area_Project_I",
+      "geom": "http://example.org/am-demo#Geom_Sensor_I",
+      "wkt": "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(400000 5410000)",
+      "crs": "",
+      "crsCode": "EPSG:25832"
+    }
+  ]
+}

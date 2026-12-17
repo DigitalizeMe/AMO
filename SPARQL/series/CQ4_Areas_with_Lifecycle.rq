@@ -1,0 +1,13 @@
+# CQ4: Which Areas have an Area Lifecycle (amo:hasAreaLifecycle)?
+# Reference: CQs.md
+PREFIX amo: <https://w3id.org/cmod/amo#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?area ?areaTitle ?lifecycle ?lifecycleTitle WHERE {
+  ?area a amo:Area ;
+        amo:hasAreaLifecycle ?lifecycle .
+  OPTIONAL { ?area       dct:title ?areaTitle }
+  OPTIONAL { ?lifecycle  dct:title ?lifecycleTitle }
+}
+ORDER BY ?area

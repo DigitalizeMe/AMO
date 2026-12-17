@@ -1,0 +1,28 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Excl_Start",
+      "anchorTitle": "Exclusivity startsPhase anchor",
+      "entity": "http://example.org/am-demo#Entity_Excl_1",
+      "entityTitle": "Entity exclusivity 1",
+      "format": "",
+      "entityType": "other"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Excl_Start",
+      "anchorTitle": "Exclusivity startsPhase anchor",
+      "entity": "http://example.org/am-demo#Entity_Excl_2",
+      "entityTitle": "Entity exclusivity 2",
+      "format": "",
+      "entityType": "other"
+    }
+  ]
+}

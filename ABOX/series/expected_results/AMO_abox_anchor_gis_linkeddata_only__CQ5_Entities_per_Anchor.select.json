@@ -1,0 +1,20 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_GIS_Zone_H",
+      "anchorTitle": "GIS zone H anchor",
+      "entity": "http://example.org/am-demo#Doc_ZoningPlan_H_v1",
+      "entityTitle": "Zoning plan H v1",
+      "format": "application/pdf",
+      "entityType": "file"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo:  <https://w3id.org/cmod/amo#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+#################################################################
+# Negative test: empty amo:refersToIfcElement.
+# The empty string still satisfies the spatial-description alternative
+# of amo:AnchorShape. amo:RefersToIfcElementNonEmptyShape reports
+# sh:Warning and not sh:Violation.
+#################################################################
+
+ex:Area_Empty_Ifc a amo:Area ;
+    dct:title "Empty IFC reference area"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasAnchor ex:Anchor_Empty_Ifc .
+
+ex:Anchor_Empty_Ifc a amo:Anchor ;
+    dct:title "Empty IFC reference anchor"@en ;
+    amo:isAnchorOf ex:Area_Empty_Ifc ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "" .

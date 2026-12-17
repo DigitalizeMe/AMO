@@ -1,0 +1,32 @@
+{
+  "vars": [
+    "entity",
+    "entityTitle",
+    "format",
+    "anchor",
+    "anchorTitle"
+  ],
+  "rows": [
+    {
+      "entity": "http://example.org/am-demo#IFC_Building_F_v1",
+      "entityTitle": "IFC for Building F v1 (local coordinate system)",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_BasePoint",
+      "anchorTitle": "Building F base point"
+    },
+    {
+      "entity": "http://example.org/am-demo#IFC_Building_F_v1",
+      "entityTitle": "IFC for Building F v1 (local coordinate system)",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_DirectionPoint",
+      "anchorTitle": "Building F direction point"
+    },
+    {
+      "entity": "http://example.org/am-demo#IFC_Building_F_v1",
+      "entityTitle": "IFC for Building F v1 (local coordinate system)",
+      "format": "application/x-ifc",
+      "anchor": "http://example.org/am-demo#Anchor_BuildingF_HeightRefPoint",
+      "anchorTitle": "Building F height reference point"
+    }
+  ]
+}

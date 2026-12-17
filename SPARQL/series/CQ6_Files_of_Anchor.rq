@@ -1,0 +1,27 @@
+# CQ6: All files with a path for one anchor.
+# Example anchor: ex:Anchor_Building2_A in AMO_abox_valid.ttl.
+# The anchor IRI is written in the path so the binding does not depend on BIND scope.
+# Holders are the anchor itself and every entity reached by ould:hasParent* then amo:hasSpatialScope.
+# A file path is ould:hasOfflineData or ould:hasOnlineData on the holder, or on ould:LinkedData reached by ould:hasLinkedData.
+# Published competency questions CQ1 to CQ5 read amo:hasSpatialScope and do not list paths.
+# Other series graphs do not contain this anchor, so their result is empty.
+# Reference: AMO_TBOX hasSpatialScope, OULD hasParent, hasLinkedData, hasOfflineData, hasOnlineData
+
+PREFIX amo:  <https://w3id.org/cmod/amo#>
+PREFIX ould: <https://w3id.org/cmod/ould#>
+
+SELECT DISTINCT ?file ?path WHERE {
+  {
+    ?holder ould:hasParent*/amo:hasSpatialScope <http://example.org/am-demo#Anchor_Building2_A> .
+  } UNION {
+    BIND(<http://example.org/am-demo#Anchor_Building2_A> AS ?holder)
+  }
+  {
+    ?holder ould:hasLinkedData ?file .
+    ?file ould:hasOfflineData|ould:hasOnlineData ?path .
+  } UNION {
+    ?holder ould:hasOfflineData|ould:hasOnlineData ?path .
+    BIND(?holder AS ?file)
+  }
+}
+ORDER BY ?path

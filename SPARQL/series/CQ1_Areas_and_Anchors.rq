@@ -1,0 +1,12 @@
+# CQ1: Which Areas exist and which Anchors do they contain?
+# Reference: CQs.md
+PREFIX amo: <https://w3id.org/cmod/amo#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?area ?areaTitle ?anchor ?anchorTitle WHERE {
+  ?area a amo:Area ;
+        amo:hasAnchor ?anchor .
+  OPTIONAL { ?area   dct:title ?areaTitle }
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+}
+ORDER BY ?area ?anchor

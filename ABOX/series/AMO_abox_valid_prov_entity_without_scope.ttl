@@ -1,0 +1,31 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo:  <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Positive test: a prov:Entity that is not an ould:UpdatableEntity
+# has no amo:hasSpatialScope and must stay conformant.
+# amo:SpatiallyScopedEntityShape does not target it.
+#################################################################
+
+ex:Area_Prov_Only a amo:Area ;
+    dct:title "Plain entity area"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasAnchor ex:Anchor_Prov_Only .
+
+ex:Anchor_Prov_Only a amo:Anchor ;
+    dct:title "Plain entity anchor"@en ;
+    amo:isAnchorOf ex:Area_Prov_Only ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Prov_Only .
+
+ex:Geom_Prov_Only a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POINT(500000 5400020)"^^geo:wktLiteral .
+
+ex:Report_Prov_Only a prov:Entity ;
+    dct:title "Plain report with no spatial scope"@en ;
+    dct:format "application/pdf" ;
+    prov:generatedAtTime "2025-04-01T10:00:00Z"^^xsd:dateTime .

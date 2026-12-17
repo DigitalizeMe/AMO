@@ -1,0 +1,28 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building_E_IFCOnly",
+      "anchorTitle": "Building E IFC-only anchor",
+      "entity": "http://example.org/am-demo#GM_E_cMod_Main",
+      "entityTitle": "Building E – main cMod",
+      "format": "",
+      "entityType": "cMod"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building_E_IFCOnly",
+      "anchorTitle": "Building E IFC-only anchor",
+      "entity": "http://example.org/am-demo#IFC_Building_E_v1",
+      "entityTitle": "IFC for Building E v1",
+      "format": "application/x-ifc",
+      "entityType": "file"
+    }
+  ]
+}

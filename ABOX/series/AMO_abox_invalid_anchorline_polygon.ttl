@@ -1,0 +1,27 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo:  <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+#################################################################
+# Negative test: anchor line whose geometry is a polygon.
+#
+# Area, CRS code EPSG:25832 and the anchor link are complete.
+# The WKT CRS IRI matches the code. amo:AnchorShape and
+# amo:WktCrsConsistencyShape stay silent. amo:AnchorLineGeometryShape
+# must report a Violation on ex:Anchor_Line_Poly.
+#################################################################
+
+ex:Area_Line_Poly a amo:Area ;
+    dct:title "Anchor line polygon area"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasAnchor ex:Anchor_Line_Poly .
+
+ex:Anchor_Line_Poly a amo:Anchor , amo:AnchorLine ;
+    dct:title "Anchor line with polygon"@en ;
+    amo:isAnchorOf ex:Area_Line_Poly ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Line_Poly .
+
+ex:Geom_Line_Poly a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((500000 5400000, 500100 5400000, 500100 5400100, 500000 5400000))"^^geo:wktLiteral .

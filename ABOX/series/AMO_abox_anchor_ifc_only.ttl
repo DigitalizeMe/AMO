@@ -1,0 +1,57 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+#################################################################
+# Positive test: Anchor with IFC-only spatial description
+#
+# Demonstrates amo:Anchor usage where the spatial description is
+# provided exclusively via amo:refersToIfcElement (no geometry,
+# no LinkedData). This is allowed by amo:AnchorShape.
+#################################################################
+
+#################################################################
+# 1) Area with one IFC-only anchor
+#################################################################
+
+ex:Area_Project_E a amo:Area ;
+    dct:title "Project Area E"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasAnchor ex:Anchor_Building_E_IFCOnly .
+
+ex:Anchor_Building_E_IFCOnly a amo:Anchor ;
+    dct:title "Building E IFC-only anchor"@en ;
+    amo:isAnchorOf ex:Area_Project_E ;
+
+    # CRS indicator as code (no separate geometry CRS node)
+    amo:hasCRSCode "EPSG:25832" ;
+
+    # IFC-only spatial description:
+    # Anchor refers to one IfcBuilding by a 22-character IFC GlobalId.
+    amo:refersToIfcElement "0Jq8mN2$kR4vL7pT1cYwXa" .
+
+#################################################################
+# 2) Building IFC entity + cMod with scope on IFC-only anchor
+#################################################################
+
+ex:IFC_Building_E_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "IFC for Building E v1"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "Building_E_v1.ifc" ;
+    prov:generatedAtTime "2025-02-01T10:00:00Z"^^xsd:dateTime ;
+
+    # Spatial scope: IFC-only anchor for Building E
+    amo:hasSpatialScope ex:Anchor_Building_E_IFCOnly .
+
+ex:GM_E_cMod_Main a prov:Collection ;
+    dct:title "Building E – main cMod"@en ;
+
+    # Building E cMod is also scoped to the same IFC-only anchor
+    # (e.g. to group IFC + semantic ABox for this building).
+    amo:hasSpatialScope ex:Anchor_Building_E_IFCOnly ;
+
+    prov:hadMember ex:IFC_Building_E_v1 .

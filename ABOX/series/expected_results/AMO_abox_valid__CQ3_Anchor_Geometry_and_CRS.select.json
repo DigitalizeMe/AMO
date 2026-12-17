@@ -1,0 +1,40 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "area",
+    "geom",
+    "wkt",
+    "crs",
+    "crsCode"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building1_A",
+      "anchorTitle": "Building 1 placeholder",
+      "area": "http://example.org/am-demo#Area_Project_A",
+      "geom": "http://example.org/am-demo#Geom_Anchor_Building1_A",
+      "wkt": "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((10 10, 30 10, 30 30, 10 30, 10 10))",
+      "crs": "",
+      "crsCode": "EPSG:25832"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Building2_A",
+      "anchorTitle": "Building 2 placeholder",
+      "area": "http://example.org/am-demo#Area_Project_A",
+      "geom": "",
+      "wkt": "",
+      "crs": "http://www.opengis.net/def/crs/EPSG/0/25832",
+      "crsCode": ""
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Site_A",
+      "anchorTitle": "Site boundary A",
+      "area": "http://example.org/am-demo#Area_Project_A",
+      "geom": "http://example.org/am-demo#Geom_Anchor_Site_A",
+      "wkt": "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 100 0, 100 100, 0 100, 0 0))",
+      "crs": "http://www.opengis.net/def/crs/EPSG/0/25832",
+      "crsCode": ""
+    }
+  ]
+}

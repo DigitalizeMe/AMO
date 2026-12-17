@@ -1,0 +1,21 @@
+# CQ5: Which entities (IFC, cMods, documents) are scoped to which Anchor?
+# Reference: CQs.md
+PREFIX amo: <https://w3id.org/cmod/amo#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?anchor ?anchorTitle ?entity ?entityTitle ?format ?entityType WHERE {
+  ?anchor a amo:Anchor .
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+
+  ?entity amo:hasSpatialScope ?anchor .
+  OPTIONAL { ?entity dct:title ?entityTitle }
+  OPTIONAL { ?entity dct:format ?format }
+
+  BIND(
+    IF(EXISTS { ?entity a prov:Collection }, "cMod",
+       IF(EXISTS { ?entity a prov:Entity }, "file",
+          "other")) AS ?entityType
+  )
+}
+ORDER BY ?anchor ?entityType ?entity

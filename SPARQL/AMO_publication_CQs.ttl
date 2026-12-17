@@ -1,0 +1,130 @@
+@prefix amq: <http://example.org/am-query#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+#################################################################
+# AMO Publication – Competency Questions (CQs)
+#
+# These CQs can be run against all example ABoxes in ABOX/series/
+# (AMO_abox_valid, AMO_abox_anchor_*, AMO_abox_gm_*, AMO_abox_invalid_*).
+#################################################################
+
+amq:CQ1_Areas_and_Anchors
+    dct:title "Welche Areas existieren und welche Anchors enthalten sie?"@de ;
+    dct:title "Which Areas exist and which Anchors do they contain?"@en ;
+    amq:sparql """
+PREFIX amo:   <https://w3id.org/cmod/amo#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?area ?areaTitle ?anchor ?anchorTitle WHERE {
+  ?area a amo:Area ;
+        amo:hasAnchor ?anchor .
+  OPTIONAL { ?area   dct:title ?areaTitle }
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+}
+ORDER BY ?area ?anchor
+""" .
+
+amq:CQ2_Spatial_Scope_of_Entity
+    dct:title "Welcher räumliche Scope (Anchor) gilt für eine gegebene IFC-Datei oder ein Dokument?"@de ;
+    dct:title "What is the spatial scope (Anchor) of a given IFC file or document?"@en ;
+    amq:sparql """
+PREFIX amo:   <https://w3id.org/cmod/amo#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?entity ?entityTitle ?format ?anchor ?anchorTitle WHERE {
+  ?entity a prov:Entity ;
+          amo:hasSpatialScope ?anchor .
+  OPTIONAL { ?entity dct:title ?entityTitle }
+  OPTIONAL { ?entity dct:format ?format }
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+}
+ORDER BY ?entity ?anchor
+""" .
+
+amq:CQ3_Anchor_Geometry_and_CRS
+    dct:title "Welche Geometrie (WKT) und welches CRS hat jeder Anchor?"@de ;
+    dct:title "What is the geometry (WKT) and CRS of each Anchor?"@en ;
+    amq:sparql """
+PREFIX amo:   <https://w3id.org/cmod/amo#>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?anchor ?anchorTitle ?area ?geom ?wkt ?crs ?crsCode WHERE {
+  ?anchor a amo:Anchor ;
+          amo:isAnchorOf ?area .
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+  OPTIONAL {
+    ?anchor amo:hasGeometry ?geom .
+    ?geom   geo:asWKT      ?wkt .
+  }
+  OPTIONAL { ?anchor amo:hasCRS     ?crs }
+  OPTIONAL { ?anchor amo:hasCRSCode ?crsCode }
+}
+ORDER BY ?area ?anchor
+""" .
+
+amq:CQ4_Areas_with_Lifecycle
+    dct:title "Welche Areas haben einen Area-Lifecycle (amo:hasAreaLifecycle)?"@de ;
+    dct:title "Which Areas have an Area Lifecycle (amo:hasAreaLifecycle)?"@en ;
+    amq:sparql """
+PREFIX amo:   <https://w3id.org/cmod/amo#>
+PREFIX ocp:  <https://w3id.org/cmod/ocp#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?area ?areaTitle ?lifecycle ?lifecycleTitle WHERE {
+  ?area a amo:Area ;
+        amo:hasAreaLifecycle ?lifecycle .
+  OPTIONAL { ?area       dct:title ?areaTitle }
+  OPTIONAL { ?lifecycle  dct:title ?lifecycleTitle }
+}
+ORDER BY ?area
+""" .
+
+amq:CQ5_Entities_per_Anchor
+    dct:title "Welche Entitäten (IFC, cMods, Dokumente) sind an welchen Anchor gebunden?"@de ;
+    dct:title "Which entities (IFC, cMods, documents) are scoped to which Anchor?"@en ;
+    amq:sparql """
+PREFIX amo:   <https://w3id.org/cmod/amo#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?anchor ?anchorTitle ?entity ?entityTitle ?format ?entityType WHERE {
+  ?anchor a amo:Anchor .
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+
+  ?entity amo:hasSpatialScope ?anchor .
+  OPTIONAL { ?entity dct:title ?entityTitle }
+  OPTIONAL { ?entity dct:format ?format }
+
+  BIND(
+    IF(EXISTS { ?entity a prov:Collection }, "cMod",
+       IF(EXISTS { ?entity a prov:Entity }, "file",
+          "other")) AS ?entityType
+  )
+}
+ORDER BY ?anchor ?entityType ?entity
+""" .
+
+amq:CQ6_Files_of_Anchor
+    dct:title "Which files with a path are bound to one anchor?"@en ;
+    amq:sparql """
+PREFIX amo:  <https://w3id.org/cmod/amo#>
+PREFIX ould: <https://w3id.org/cmod/ould#>
+
+SELECT DISTINCT ?file ?path WHERE {
+  {
+    ?holder ould:hasParent*/amo:hasSpatialScope <http://example.org/am-demo#Anchor_Building2_A> .
+  } UNION {
+    BIND(<http://example.org/am-demo#Anchor_Building2_A> AS ?holder)
+  }
+  {
+    ?holder ould:hasLinkedData ?file .
+    ?file ould:hasOfflineData|ould:hasOnlineData ?path .
+  } UNION {
+    ?holder ould:hasOfflineData|ould:hasOnlineData ?path .
+    BIND(?holder AS ?file)
+  }
+}
+ORDER BY ?path
+""" .

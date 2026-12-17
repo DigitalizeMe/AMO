@@ -1,0 +1,463 @@
+[
+  {
+    "@id": "https://w3id.org/cmod/amo#isSpatialScopeOf",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Domain includes amo:Anchor. Range includes prov:Entity and ould:UpdatableEntity. Not stated as rdfs:domain or rdfs:range, see amo:hasSpatialScope. SHACL checks them in amo:IsSpatialScopeOfUsageShape."
+      },
+      {
+        "@language": "en",
+        "@value": "Inverse of amo:hasSpatialScope. Links an Anchor to the entities (files, models, cMod bundles) that reference it as their spatial scope. Optional on amo:Anchor (amo:AnchorShape uses sh:minCount 0). Materialized by SPARQL/construct/01_isSpatialScopeOf.rq in this publication package, for queries that read amo:isSpatialScopeOf. The published competency questions read the forward property amo:hasSpatialScope."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "is spatial scope of"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#inverseOf": [
+      {
+        "@id": "https://w3id.org/cmod/amo#hasSpatialScope"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#AnchorLine",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "An anchor line is an anchor. Its spatial description is a LINESTRING with a CRS IRI in the WKT literal. Exclusivity, the area and spatial scope apply as for every anchor. Stationing and IFC linear placement are not part of this class. Points and polygons remain WKT variants of amo:Anchor and have no class of their own. IfcAlignment and IfcLinearPlacement from IFC 4.3 are not modelled here."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Anchor line"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Anchor"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#hasGeometry",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Links an Anchor to a geo:Geometry node. The geometry node carries a WKT representation via geo:asWKT and can be derived from GIS/BIM sources such as Shapefiles, GeoJSON, KML/KMZ or IFC. The geo:asWKT literal carries the CRS IRI inside the literal, as GeoSPARQL requires, for example <http://www.opengis.net/def/crs/EPSG/0/25832> followed by the WKT. A literal with no CRS IRI is CRS84. SHACL constraints for conformant usage: (1) amo:hasGeometry can be used as one of the allowed spatial description options for amo:Anchor. At least one of amo:hasGeometry, amo:refersToIfcElement or ould:hasLinkedData must be present on each amo:Anchor (amo:AnchorShape). (2) Each geo:Geometry node must provide at least one geo:asWKT literal of type geo:wktLiteral (amo:GeometryShape). (3) amo:WktCrsConsistencyShape (sh:Warning) checks that the CRS IRI in the literal agrees with amo:hasCRSCode and amo:hasCRS of the Anchor or Area that carries the geometry."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Anchor"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has geometry"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.opengis.net/ont/geosparql#Geometry"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#refersToIfcElement",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Optional reference from an Anchor to an IFC element, for example an IFC GlobalId or an internal GUID. The corresponding IFC file is typically modeled as an ould:UpdatableEntity within the AMO cMod. SHACL constraints for conformant usage: amo:refersToIfcElement can be used as one of the allowed spatial description options for amo:Anchor. At least one of amo:hasGeometry, amo:refersToIfcElement or ould:hasLinkedData must be present on each amo:Anchor (amo:AnchorShape). A present value must contain at least one character. amo:RefersToIfcElementNonEmptyShape reports an empty string as sh:Warning. An empty string still satisfies the spatial-description alternative in amo:AnchorShape, so that case is not a Violation of AnchorShape."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Anchor"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "refers to IFC element"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Ontology"
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-10-27"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "_:nfcff1ce681fd46829d5e6cc80317f3dfb1"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "The Area Model Ontology (AMO) is a lightweight spatial extension for the cMod ecosystem. It defines project areas (\"Areas\") and spatial anchor points (\"Anchors\") as reference frames to which files, cMods, and other artefacts can be bound. While OCP models temporal flows (processes, lifecycles), AMO focuses on spatial location and scope of information – in particular IFC models, ABoxes, and documents. Core classes are amo:Area, amo:Anchor, and amo:AnchorLine. Core properties are amo:hasAnchor / amo:isAnchorOf, amo:hasSpatialScope, amo:hasCRS / amo:hasCRSCode, amo:hasGeometry / amo:refersToIfcElement, and amo:hasAreaLifecycle. Constraint checking is not part of this vocabulary: the companion SHACL shapes use the term namespace (amo:…Shape) and must be loaded separately."
+      }
+    ],
+    "http://purl.org/dc/terms/issued": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-10-27"
+      }
+    ],
+    "http://purl.org/dc/terms/license": [
+      {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-10-27"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "AMO – Area Model Ontology"
+      }
+    ],
+    "http://purl.org/vocab/vann/preferredNamespacePrefix": [
+      {
+        "@value": "amo"
+      }
+    ],
+    "http://purl.org/vocab/vann/preferredNamespaceUri": [
+      {
+        "@value": "https://w3id.org/cmod/amo#"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Area Model Ontology (AMO) for cMod: an extension within the CMOD context, not a standalone full model. It defines Areas, Anchors, anchor lines and spatial scoping of artifacts and cMods for use in defined pipelines and datasets (e.g., CMA). It draws on OWL Time, PROV-O, OCP, OCCP and OULD when spatially locating CMOD content. Validation and application are profile-bound and not intended for arbitrary PROV-O-only ABoxes without the intended AMO/OCP/OCCP context. Integrates with PROV-O, OULD, OWL-Time and GeoSPARQL."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "AMO – Area Model Ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://w3id.org/cmod/"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#imports": [
+      {
+        "@id": "http://www.w3.org/2006/time#"
+      },
+      {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      {
+        "@id": "http://purl.org/dc/terms/"
+      },
+      {
+        "@id": "https://w3id.org/cmod/ould"
+      },
+      {
+        "@id": "http://www.opengis.net/ont/geosparql"
+      },
+      {
+        "@id": "https://w3id.org/cmod/ocp"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#versionIRI": [
+      {
+        "@id": "https://w3id.org/cmod/amo/1.0"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+      {
+        "@value": "1.0"
+      }
+    ]
+  },
+  {
+    "@id": "_:nfcff1ce681fd46829d5e6cc80317f3dfb1",
+    "@type": [
+      "http://xmlns.com/foaf/0.1/Person"
+    ],
+    "http://xmlns.com/foaf/0.1/homepage": [
+      {
+        "@id": "https://orcid.org/0009-0008-9255-2107"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/mbox": [
+      {
+        "@id": "mailto:albrecht.vaatz@mailbox.tu-dresden.de"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/name": [
+      {
+        "@value": "Albrecht Vaatz"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#hasBoundary",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Links an Area to a geo:Geometry node representing its boundary or outline (for example a project area polygon or a site envelope). Conceptually related to amo:hasGeometry (Anchor geometry), with the same geo:Geometry range. The geo:asWKT literal carries the CRS IRI inside the literal. SHACL: amo:GeometryShape requires geo:asWKT on the geo:Geometry node. amo:AreaShape requires values of amo:hasBoundary to be geo:Geometry. amo:WktCrsConsistencyShape (sh:Warning) checks the CRS IRI in the literal against the Area. Optional for amo:Area."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Area"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has boundary"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.opengis.net/ont/geosparql#Geometry"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#hasAnchor",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Links an Area to one or more Anchors within that Area. SHACL constraints for conformant usage: On amo:Area, amo:hasAnchor must be present at least once and must point to amo:Anchor individuals (amo:AreaShape)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Area"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has anchor"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Anchor"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#Anchor",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Spatial anchor or scope region within an Area that artifacts and cMods can reference. SHACL constraints for conformant usage: (1) Each amo:Anchor must be linked to exactly one amo:Area via amo:isAnchorOf. (2) Each amo:Anchor must provide at least one coordinate reference system indicator: either amo:hasCRS (IRI, for example an EPSG URI) or amo:hasCRSCode (xsd:string CRS code). (3) Each amo:Anchor must define at least one spatial description: either (a) a geometry via amo:hasGeometry pointing to a geo:Geometry node with at least one geo:asWKT literal, (b) an IFC element reference via amo:refersToIfcElement (for example an IFC GlobalId), or (c) a linked GIS/BIM file via ould:hasLinkedData pointing to an ould:LinkedData resource (for example Shapefiles, KML/KMZ, GeoJSON, IFC). amo:AnchorPhysicalExclusivityShape (sh:Violation) flags two distinct entities that share the same Anchor and whose physical presence intervals overlap. The interval runs from the actual construction start to the actual deconstruction end. The start is ocp:hasActualBeginning, or else ocp:startsPhase on an instant with ocp:hasActualTime. The end is ocp:hasActualEnd, or else ocp:endsPhase on an instant with ocp:hasActualTime. Estimated times do not count. If neither end path has an actual time, the end is the sentinel 9999-12-31T23:59:59Z. OCCP SPARQL/construct/04_phase_c.rq and 06_phase_m.rq materialise ocp:hasActualBeginning and ocp:hasActualEnd in the full_cma chain. The AMO package pipeline does not run those two templates. The shape therefore also reads ocp:startsPhase and ocp:endsPhase, so the check is not dead on the raw AMO package graph."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Anchor"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/cmod/ould#UpdatableEntity"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#hasSpatialScope",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Domain includes prov:Entity and ould:UpdatableEntity. Range includes amo:Anchor. These are not stated as rdfs:domain or rdfs:range on purpose, because RDFS would infer the types instead of checking them. SHACL checks them in amo:HasSpatialScopeUsageShape."
+      },
+      {
+        "@language": "en",
+        "@value": "Links a spatially scoped entity (for example a file, model or cMod bundle) to the Anchor that represents its spatial scope. AMO is for spatial anchoring. Entities that do not need spatial scope should not be carried in graphs validated under the AMO profile for that purpose alone. amo:SpatiallyScopedEntityShape targets root ould:UpdatableEntity individuals with no ould:hasParent and excludes amo:Anchor, ould:LinkedData and ould:Update. Those targets must have at least one amo:hasSpatialScope to an amo:Anchor. Child entities inherit scope through the parent hierarchy. A prov:Entity that is not an ould:UpdatableEntity is not a target of that shape."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has spatial scope"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#hasAreaLifecycle",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Links an Area to its lifecycle process, enabling lifecycle management at the area level (e.g., project site development phases). As a subproperty of ocp:hasLifecycle, it inherits all lifecycle semantics. Optional: if set, there must be exactly one ocp:Lifecycle. SHACL: amo:AreaLifecycleShape with sh:Warning (at most one ocp:Lifecycle; class constraint ocp:Lifecycle)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Area"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has area lifecycle"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/cmod/ocp#Lifecycle"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "https://w3id.org/cmod/ocp#hasLifecycle"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#hasCRSCode",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Alternative textual identifier for the coordinate reference system, for example \"EPSG:25832\". It can be used in addition to or instead of amo:hasCRS. No rdfs:domain is stated, for the same reason as on amo:hasCRS. The range remains xsd:string. SHACL requires at least one of amo:hasCRS or amo:hasCRSCode on amo:Area and on amo:Anchor (amo:AreaShape, amo:AnchorShape). amo:WktCrsConsistencyShape (sh:Warning) checks that a CRS IRI carried inside geo:asWKT agrees with this code and with amo:hasCRS on the same Area or Anchor."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has coordinate reference system code"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#isAnchorOf",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Inverse of amo:hasAnchor. SHACL constraints for conformant usage: Each amo:Anchor must have exactly one amo:isAnchorOf link to an amo:Area (minCount = maxCount = 1 in amo:AnchorShape)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Anchor"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "is anchor of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/cmod/amo#Area"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#inverseOf": [
+      {
+        "@id": "https://w3id.org/cmod/amo#hasAnchor"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#Area",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Spatial region (e.g., project area, site, parcel, construction zone) defined within an AMO cMod. SHACL constraints for conformant usage: (1) Each amo:Area must have at least one amo:hasAnchor link to an amo:Anchor. (2) Each amo:Area must provide at least one coordinate reference system indicator: either amo:hasCRS (resource, e.g., EPSG URI) or amo:hasCRSCode (xsd:string CRS code). (3) Optionally, an amo:Area may define a boundary via amo:hasBoundary pointing to a geo:Geometry node (e.g., overall project outline)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Area"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/cmod/amo#hasCRS",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Links an Area or Anchor to a coordinate reference system resource, for example an EPSG URI such as http://www.opengis.net/def/crs/EPSG/0/25832. No rdfs:domain is stated. A union of amo:Area and amo:Anchor would be an owl:unionOf blank node, and under RDFS that types the subject as that blank node instead of checking it. No rdfs:range is stated, because rdfs:Resource would not constrain the object. SHACL requires at least one of amo:hasCRS or amo:hasCRSCode on amo:Area and on amo:Anchor (amo:AreaShape, amo:AnchorShape) and requires each amo:hasCRS value to be an IRI (sh:nodeKind sh:IRI)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has coordinate reference system"
+      }
+    ]
+  }
+]

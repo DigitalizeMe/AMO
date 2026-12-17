@@ -1,0 +1,16 @@
+{
+  "vars": [
+    "area",
+    "areaTitle",
+    "lifecycle",
+    "lifecycleTitle"
+  ],
+  "rows": [
+    {
+      "area": "http://example.org/am-demo#Area_Project_A",
+      "areaTitle": "Project Area A",
+      "lifecycle": "http://example.org/am-demo#Area_Project_A_LC",
+      "lifecycleTitle": "Project Area A Lifecycle"
+    }
+  ]
+}

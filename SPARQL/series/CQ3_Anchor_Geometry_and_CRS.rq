@@ -1,0 +1,18 @@
+# CQ3: What is the geometry (WKT) and CRS of each Anchor?
+# Reference: CQs.md
+PREFIX amo: <https://w3id.org/cmod/amo#>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?anchor ?anchorTitle ?area ?geom ?wkt ?crs ?crsCode WHERE {
+  ?anchor a amo:Anchor ;
+          amo:isAnchorOf ?area .
+  OPTIONAL { ?anchor dct:title ?anchorTitle }
+  OPTIONAL {
+    ?anchor amo:hasGeometry ?geom .
+    ?geom   geo:asWKT      ?wkt .
+  }
+  OPTIONAL { ?anchor amo:hasCRS     ?crs }
+  OPTIONAL { ?anchor amo:hasCRSCode ?crsCode }
+}
+ORDER BY ?area ?anchor

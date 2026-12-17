@@ -1,0 +1,28 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "entity",
+    "entityTitle",
+    "format",
+    "entityType"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Excl_End",
+      "anchorTitle": "Exclusivity endsPhase anchor",
+      "entity": "http://example.org/am-demo#Entity_Excl_End_1",
+      "entityTitle": "Entity closed by endsPhase",
+      "format": "",
+      "entityType": "other"
+    },
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Excl_End",
+      "anchorTitle": "Exclusivity endsPhase anchor",
+      "entity": "http://example.org/am-demo#Entity_Excl_End_2",
+      "entityTitle": "Entity built after deconstruction",
+      "format": "",
+      "entityType": "other"
+    }
+  ]
+}

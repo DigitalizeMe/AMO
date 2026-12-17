@@ -1,0 +1,22 @@
+{
+  "vars": [
+    "anchor",
+    "anchorTitle",
+    "area",
+    "geom",
+    "wkt",
+    "crs",
+    "crsCode"
+  ],
+  "rows": [
+    {
+      "anchor": "http://example.org/am-demo#Anchor_Site_Within_Boundary",
+      "anchorTitle": "Site anchor within bounded area",
+      "area": "http://example.org/am-demo#Area_With_Boundary",
+      "geom": "http://example.org/am-demo#Geom_Anchor_Site",
+      "wkt": "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((10 10, 50 10, 50 50, 10 50, 10 10))",
+      "crs": "",
+      "crsCode": "EPSG:25832"
+    }
+  ]
+}

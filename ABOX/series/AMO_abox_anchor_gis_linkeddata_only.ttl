@@ -1,0 +1,81 @@
+@prefix ex:   <http://example.org/am-demo#> .
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+#################################################################
+# Positive test: Anchor with GIS LinkedData-only spatial description
+#
+# Demonstrates an anchor that uses only ould:hasLinkedData to a GIS
+# source (e.g. GeoJSON), without direct WKT geometry or IFC reference.
+#################################################################
+
+#################################################################
+# 1) Area with GIS-only anchor
+#################################################################
+
+ex:Area_Project_H a amo:Area ;
+    dct:title "Project Area H"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasAnchor ex:Anchor_GIS_Zone_H .
+
+ex:Anchor_GIS_Zone_H a amo:Anchor ;
+    dct:title "GIS zone H anchor"@en ;
+    amo:isAnchorOf ex:Area_Project_H ;
+    amo:hasCRSCode "EPSG:25832" ;
+
+    # Spatial description via GIS LinkedData only (no WKT, no IFC).
+    # The anchor carries its own update chain that introduces the GIS file.
+    ould:hasLinkedData ex:LD_GIS_Zone_H ;
+    ould:hasUpdateChain ex:LD_GIS_Zone_H_UC .
+
+ex:LD_GIS_Zone_H a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-11T15:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:LD_GIS_Zone_H_U1 ;
+    dct:title "GIS zone H (GeoJSON)"@en ;
+    dct:format "application/geo+json" ;
+    ould:hasOfflineData "GIS/zone_H.geojson" ;
+    dct:description "GIS source for zone H, exported from QGIS as GeoJSON."@en .
+
+#################################################################
+# 2) Zoning plan document with scope on GIS-only anchor
+#################################################################
+
+ex:Doc_ZoningPlan_H_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Zoning plan H v1"@en ;
+    dct:format "application/pdf" ;
+    dct:identifier "ZoningPlan_H_v1.pdf" ;
+    prov:generatedAtTime "2025-01-12T09:00:00Z"^^xsd:dateTime ;
+
+    # Spatial scope: GIS zone anchor, which is defined only through
+    # LinkedData to the GeoJSON file.
+    amo:hasSpatialScope ex:Anchor_GIS_Zone_H .
+
+#################################################################
+# OULD introduction of the file: the anchor is refined by its LinkedData.
+# The anchor carries the update chain; its update introduces the
+# LinkedData via an UpdateActivity (ould:LinkedDataShape).
+#################################################################
+
+ex:LD_GIS_Zone_H_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:LD_GIS_Zone_H_U1 ;
+    dct:title "GIS zone H GeoJSON update chain"@en .
+
+ex:LD_GIS_Zone_H_U1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:Anchor_GIS_Zone_H ;
+    ould:isUpdateChainElementOf ex:LD_GIS_Zone_H_UC ;
+    time:inXSDDateTime "2025-01-11T16:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime  "2025-01-11T16:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:LD_GIS_Zone_H_UA1 ;
+    dct:title "GIS zone H GeoJSON introduced"@en .
+
+ex:LD_GIS_Zone_H_UA1 a ould:UpdateActivity ;
+    prov:generated ex:LD_GIS_Zone_H_U1 ;
+    ould:hasAffectedLinkedData ex:LD_GIS_Zone_H ;
+    ould:hasNewOfflineData "GIS/zone_H.geojson" ;
+    dct:title "GIS zone H GeoJSON registration"@en .

@@ -1,0 +1,23 @@
+datei;erwartung;pipeline;ontologien;erwartete_verstoesse;status;quelle;anmerkung
+AMO_abox_anchor_gis_linkeddata_only.ttl;gueltig;;;;bestaetigt;CHECKLISTE 11.1;Update der Anker-Entitaet ist keine Warning mehr.
+AMO_abox_anchor_ifc_only.ttl;gueltig;;;;bestaetigt;README Valide Beispiele, VALIDIERUNG_ERGEBNIS.md;
+AMO_abox_anchor_point_sensor.ttl;gueltig;;;;bestaetigt;README Valide Beispiele, VALIDIERUNG_ERGEBNIS.md;
+AMO_abox_anchor_three_points_local_ks.ttl;gueltig;;;;bestaetigt;README Valide Beispiele, VALIDIERUNG_ERGEBNIS.md;
+AMO_abox_area_with_boundary.ttl;gueltig;;;;bestaetigt;README Valide Beispiele, VALIDIERUNG_ERGEBNIS.md;
+AMO_abox_gm_multi_anchor_scope.ttl;gueltig;;;;bestaetigt;README Valide Beispiele, VALIDIERUNG_ERGEBNIS.md;
+AMO_abox_invalid_anchor_no_spatial_description.ttl;ungueltig;;;amo:AnchorShape@ex:Anchor_Invalid_C;bestaetigt;Header Z.12 bis 14, README;
+AMO_abox_invalid_entity_without_scope.ttl;ungueltig;;;amo:SpatiallyScopedEntityShape@ex:IFC_Project_D_v1;bestaetigt;Header Z.12 bis 15 und Z.31, README;
+AMO_abox_invalid_missing_anchor.ttl;ungueltig;;;amo:AreaShape@ex:Area_Project_B;bestaetigt;Header Z.8 bis 9 (keine Extras), README;
+AMO_abox_invalid_scope_wrong_target.ttl;ungueltig;;;amo:HasSpatialScopeUsageShape@ex:Entity_WrongScope_E | amo:SpatiallyScopedEntityShape@ex:Entity_WrongScope_E | amo:IsSpatialScopeOfUsageShape@ex:Area_Project_E;bestaetigt;Header Z.10 bis 17 (Extra none), README;Ab r3 (E6 Option A) Fehler am richtigen Fokus Entity_WrongScope_E. Die Flaeche wird nicht mehr zum Anker. Die inverse Kante an der Flaeche ist der Folgefehler
+AMO_abox_invalid_ue_without_scope.ttl;ungueltig;;;amo:SpatiallyScopedEntityShape@ex:IFC_Project_U_v1;bestaetigt;Header Z.9 bis 16 und Z.33, README;
+AMO_abox_valid.ttl;gueltig;;;;bestaetigt;CHECKLISTE 12.1;K-5: introducing Update. AMO_IFC_v1 file 2025-01-15T09:00:00Z, update 2025-01-18T09:00:00Z. GM2_IFC_v1 file 2025-02-05T09:00:00Z, update 2025-02-09T09:00:00Z. CQ6 still three files.
+AMO_abox_valid_anchor_exclusivity_endsphase.ttl;gueltig;;;;bestaetigt;K03 AMO-S-02;Deconstruction end only via ocp:endsPhase. Sentinel must not fire. Stays conformant.
+AMO_abox_valid_prov_entity_without_scope.ttl;gueltig;;;;bestaetigt;K07 AMO-S-03;Plain prov:Entity without amo:hasSpatialScope stays conformant.
+AMO_abox_invalid_anchor_exclusivity_startsphase.ttl;ungueltig;;;amo:AnchorPhysicalExclusivityShape@ex:Anchor_Excl_Start;bestaetigt;K03 AMO-S-02;Phase C start only via ocp:startsPhase. One deconstruction end only via ocp:endsPhase. Overlap remains.
+AMO_abox_invalid_crs_blank_node.ttl;ungueltig;;;amo:AreaShape@ex:Area_Crs_Blank;bestaetigt;K12 AMO-T-03;amo:hasCRS blank node fails sh:nodeKind sh:IRI.
+AMO_abox_invalid_empty_ifc_ref.ttl;ungueltig;;;W:amo:RefersToIfcElementNonEmptyShape@ex:Anchor_Empty_Ifc;bestaetigt;K16 AMO-T-04;Empty amo:refersToIfcElement is sh:Warning.
+AMO_abox_invalid_wkt_crs_mismatch.ttl;ungueltig;;;W:amo:WktCrsConsistencyShape@ex:Geom_Wkt_Mismatch;bestaetigt;K01 AMO-T-01;WKT CRS IRI EPSG:4326 disagrees with amo:hasCRSCode EPSG:25832.
+AMO_abox_invalid_anchorline_no_crs.ttl;ungueltig;;;amo:AnchorShape@ex:Anchor_Line_NoCrs;bestaetigt;Ankerlinie 27.10.2026;Anchor line without amo:hasCRS and without amo:hasCRSCode. AnchorLineGeometryShape stays silent.
+AMO_abox_invalid_anchorline_polygon.ttl;ungueltig;;;amo:AnchorLineGeometryShape@ex:Anchor_Line_Poly;bestaetigt;Ankerlinie 27.10.2026;Polygon with a complete anchor structure. The only violation is AnchorLineGeometryShape.
+AMO_abox_invalid_anchorline_exclusivity.ttl;ungueltig;;;amo:AnchorPhysicalExclusivityShape@ex:Anchor_Line_Excl;bestaetigt;Ankerlinie 27.10.2026;Two entities with an actual construction start and no actual deconstruction end share one anchor line.
+AMO_abox_valid_anchorline_coexistence.ttl;gueltig;;;;bestaetigt;Ankerlinie 27.10.2026;Same linestring and overlapping actual construction intervals on two anchors. A child inherits the scope.
